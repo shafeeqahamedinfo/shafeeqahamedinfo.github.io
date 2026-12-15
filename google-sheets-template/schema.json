@@ -1,0 +1,177 @@
+{
+  "spreadsheetTitle": "Smart Portfolio Visitor Tracker",
+  "worksheets": [
+    {
+      "index": 1,
+      "name": "Visitors",
+      "purpose": "Master directory of unique anonymous visitors (one row per visitor_id).",
+      "columns": [
+        "visitor_id",
+        "first_seen",
+        "last_seen",
+        "total_visits",
+        "total_sessions",
+        "visitor_type",
+        "device_category",
+        "browser",
+        "os",
+        "screen_resolution",
+        "approx_location",
+        "timezone",
+        "first_referrer",
+        "last_referrer",
+        "consent_status"
+      ]
+    },
+    {
+      "index": 2,
+      "name": "Sessions",
+      "purpose": "Session-level rollups including duration, scroll depth, sections, projects, and certificates.",
+      "columns": [
+        "session_id",
+        "visitor_id",
+        "visit_date",
+        "started_at",
+        "last_activity_at",
+        "duration_sec",
+        "visitor_status",
+        "device_category",
+        "browser",
+        "os",
+        "screen_resolution",
+        "approx_location",
+        "referrer",
+        "landing_page",
+        "exit_page",
+        "page_views_count",
+        "max_scroll_depth",
+        "sections_viewed",
+        "projects_clicked",
+        "certificates_viewed"
+      ]
+    },
+    {
+      "index": 3,
+      "name": "Page Views",
+      "purpose": "Individual page view records across index.html, project.html, and certificate.html.",
+      "columns": [
+        "event_id",
+        "timestamp",
+        "visit_date",
+        "visitor_id",
+        "session_id",
+        "page_path",
+        "page_title",
+        "referrer",
+        "device_category",
+        "max_scroll_depth"
+      ]
+    },
+    {
+      "index": 4,
+      "name": "Section Tracking",
+      "purpose": "IntersectionObserver section views (Home, About Me, Education, Skills, Projects, Certificates, Contact).",
+      "columns": [
+        "event_id",
+        "timestamp",
+        "visit_date",
+        "visitor_id",
+        "session_id",
+        "section_id",
+        "section_name",
+        "page_path",
+        "viewport_pct",
+        "scroll_depth"
+      ]
+    },
+    {
+      "index": 5,
+      "name": "Project Tracking",
+      "purpose": "Project card clicks, detail page views, GitHub clicks, and Live Demo clicks.",
+      "columns": [
+        "event_id",
+        "timestamp",
+        "visit_date",
+        "visitor_id",
+        "session_id",
+        "project_id",
+        "project_title",
+        "action_type",
+        "target_url",
+        "source_page"
+      ]
+    },
+    {
+      "index": 6,
+      "name": "Certificate Tracking",
+      "purpose": "Certificate card clicks, detail page views, and credential opens.",
+      "columns": [
+        "event_id",
+        "timestamp",
+        "visit_date",
+        "visitor_id",
+        "session_id",
+        "certificate_id",
+        "certificate_title",
+        "issued_by",
+        "action_type",
+        "target_url",
+        "source_page"
+      ]
+    },
+    {
+      "index": 7,
+      "name": "Click Events",
+      "purpose": "Navigation clicks, social clicks, scroll milestones, and contact actions.",
+      "columns": [
+        "event_id",
+        "timestamp",
+        "visit_date",
+        "visitor_id",
+        "session_id",
+        "category",
+        "element_label",
+        "element_id",
+        "target_url",
+        "page_path"
+      ]
+    },
+    {
+      "index": 8,
+      "name": "Downloads",
+      "purpose": "Resume and downloadable credential file tracking.",
+      "columns": [
+        "event_id",
+        "timestamp",
+        "visit_date",
+        "visitor_id",
+        "session_id",
+        "file_name",
+        "file_url",
+        "trigger_location",
+        "page_path"
+      ]
+    },
+    {
+      "index": 9,
+      "name": "Daily Analytics",
+      "purpose": "Daily summary rollups maintained automatically on every tracking batch.",
+      "columns": [
+        "visit_date",
+        "total_visitors",
+        "unique_visitors",
+        "new_visitors",
+        "returning_visitors",
+        "total_sessions",
+        "mobile_sessions",
+        "desktop_sessions",
+        "tablet_sessions",
+        "total_page_views",
+        "avg_session_duration_sec",
+        "total_downloads",
+        "top_section",
+        "top_project"
+      ]
+    }
+  ]
+}

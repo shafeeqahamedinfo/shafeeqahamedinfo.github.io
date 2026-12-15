@@ -1,0 +1,237 @@
+/* Smart Portfolio Visitor Tracker - Privacy Notice & Consent UI */
+
+.spt-consent-banner {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1200;
+  width: min(410px, calc(100vw - 2rem));
+  padding: 1rem 1.1rem;
+  border-radius: 16px;
+  background: rgba(10, 10, 10, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.38);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75), 0 0 24px rgba(212, 175, 55, 0.12);
+  color: #f4f4f5;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  animation: sptSlideIn 0.28s ease-out;
+}
+
+body.bottom-nav .spt-consent-banner {
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+}
+
+.spt-consent-banner[hidden],
+.spt-privacy-modal[hidden],
+.spt-privacy-pill[hidden] {
+  display: none !important;
+}
+
+.spt-consent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.spt-consent-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #ffd700;
+}
+
+.spt-consent-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: #d4af37;
+}
+
+.spt-consent-copy {
+  margin: 0 0 0.75rem;
+  color: #d4d4d8;
+  font-size: 0.8rem;
+}
+
+.spt-consent-options {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 0.85rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.spt-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: #e4e4e7;
+}
+
+.spt-toggle-row input[type="checkbox"] {
+  accent-color: #d4af37;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.spt-consent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.spt-btn {
+  appearance: none;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+  padding: 0.48rem 0.9rem;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.spt-btn:hover {
+  transform: translateY(-1px);
+}
+
+.spt-btn-primary {
+  background: linear-gradient(135deg, #d4af37, #ffd700);
+  color: #09090b;
+  border-color: transparent;
+  flex: 1 1 auto;
+}
+
+.spt-btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f4f5;
+  flex: 1 1 auto;
+}
+
+.spt-btn-ghost {
+  background: transparent;
+  color: #d4af37;
+  padding-inline: 0.7rem;
+}
+
+/* Compact corner pill after consent is saved */
+.spt-privacy-pill {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1150;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  color: #d4af37;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.spt-privacy-pill:hover {
+  border-color: #ffd700;
+  color: #ffd700;
+  transform: translateY(-1px);
+}
+
+.spt-privacy-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+}
+
+.spt-privacy-dot--paused {
+  background: #a1a1aa;
+}
+
+/* Preferences modal */
+.spt-privacy-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.spt-privacy-dialog {
+  width: min(460px, 100%);
+  padding: 1.35rem;
+  border-radius: 18px;
+  background: #0b0b0c;
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+  color: #f4f4f5;
+  font-family: "Poppins", "Segoe UI", sans-serif;
+}
+
+.spt-privacy-dialog p {
+  color: #cbd5e1;
+  font-size: 0.83rem;
+  margin: 0.45rem 0 0.85rem;
+}
+
+.spt-meta-note {
+  font-size: 0.74rem;
+  color: #a1a1aa;
+  margin-bottom: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  body.bottom-nav .spt-consent-banner {
+    top: 0.85rem;
+    bottom: auto;
+    right: 0.85rem;
+    left: 0.85rem;
+    width: auto;
+  }
+
+  .spt-privacy-pill {
+    top: 0.7rem;
+    right: 0.7rem;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.7rem;
+  }
+}
+
+@keyframes sptSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -289,6 +289,35 @@ window.PortfolioData = (function () {
         live_url: "https://github.com/shafeeqahamedinfo/IT-Support-Ticket-Management-System",
         github_url: "https://github.com/shafeeqahamedinfo/IT-Support-Ticket-Management-System"
       },
+      {
+        id: 10,
+        title: "MedPulse Care Healthcare SaaS",
+        summary: "MERN Stack healthcare SaaS with YOUPI open-source UPI payment gateway",
+        description:
+          "A full-stack MERN healthcare SaaS platform for hospital operations, clinical patient directory management, itemized GST billing with PDF tax invoices, and reconciliation-aware UPI payments powered by the YOUPI open-source payment gateway (YOUPI PG) with QR checkout, HMAC-SHA256 webhook monitoring, and JWT-protected staff onboarding.",
+        tech_stack: [
+          "MongoDB",
+          "Express.js",
+          "React",
+          "Node.js",
+          "MERN Stack",
+          "YOUPI PG (Open Source)"
+        ],
+        images: [
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210605.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210617.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210723.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210631.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210738.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 204857.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210643.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210655.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210759.png",
+          "assets/image porject/MedPulse Care Healthcare SaaS/Screenshot 2026-11-30 210812.png"
+        ],
+        live_url: "https://github.com/shafeeqahamedinfo/PATIENT-MANAGEMENT-SYSTEM",
+        github_url: "https://github.com/shafeeqahamedinfo/PATIENT-MANAGEMENT-SYSTEM"
+      },
     ],
 
     certificates: [
@@ -368,6 +397,21 @@ window.PortfolioData = (function () {
         certificate_url: "assets/Certifications/Annamalai University Appreciation Certificate (1).png",
         issued_by: "Annamalai University",
         issued_on: "18 APR 2026"
+      },
+      {
+        id: 8,
+        title: "Microsoft Certified: Fabric Data Engineer Associate",
+        summary: "Microsoft Certification",
+        description:
+          "Earned the Microsoft Certified: Fabric Data Engineer Associate credential by passing all certification requirements. Credential ID: 6243C7F090B5D8D3 | Certification Number: C45CA8-FE8B1G | Valid from December 15, 2026 to December 16, 2027.",
+        image_url: "assets/Certifications/Fabric Data Engineer Associate.jpeg",
+        certificate_url: "assets/Certifications/Fabric Data Engineer Associate.jpeg",
+        issued_by: "Microsoft",
+        issued_on: "15 DEC 2026",
+        expires_on: "16 DEC 2027",
+        credential_id: "6243C7F090B5D8D3",
+        certification_number: "C45CA8-FE8B1G",
+        verification_status: "Online Verifiable"
       }
     ],
 

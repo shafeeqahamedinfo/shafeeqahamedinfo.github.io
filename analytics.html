@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Analytics Dashboard | ShafeeqAhamed M</title>
+    <link rel="icon" href="shafeeq.jpeg" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/analytics.css" />
+</head>
+
+<body>
+    <header class="dash-header">
+        <div class="dash-container dash-header-inner">
+            <div class="dash-brand">
+                <span class="dash-brand-icon"><i class="fa-solid fa-chart-line"></i></span>
+                <div>
+                    <h1>Portfolio Analytics</h1>
+                    <p>Protected Admin Telemetry &amp; Google Sheets Sync</p>
+                </div>
+            </div>
+            <div class="dash-header-actions">
+                <a href="index.html" class="dash-btn dash-btn-secondary">
+                    <i class="fa-solid fa-arrow-left"></i> Portfolio
+                </a>
+                <button id="logoutBtn" type="button" class="dash-btn dash-btn-danger" hidden>
+                    <i class="fa-solid fa-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dash-container dash-main">
+        <!-- Admin Authentication Gate -->
+        <section id="authGate" class="auth-gate">
+            <article class="auth-card">
+                <div class="auth-pill"><i class="fa-solid fa-shield-halved"></i> Admin Access Protected</div>
+                <h2>Unlock Analytics Dashboard</h2>
+                <p class="auth-subtitle">
+                    Enter your server-side Admin Access Key to view portfolio analytics. Credentials are never embedded in public portfolio files.
+                </p>
+
+                <form id="authForm" class="auth-form" novalidate>
+                    <div class="field-group">
+                        <label for="adminKeyInput">
+                            <i class="fa-solid fa-key"></i> Admin Access Key
+                        </label>
+                        <div class="password-wrap">
+                            <input id="adminKeyInput" type="password" autocomplete="off" placeholder="Enter your Script Properties ADMIN_KEY" required />
+                            <button id="toggleKeyBtn" type="button" class="icon-btn" aria-label="Show or hide admin key">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <label class="checkbox-row">
+                        <input id="rememberTabCheckbox" type="checkbox" checked />
+                        <span>Keep unlocked in this browser tab only (clears when tab closes)</span>
+                    </label>
+
+                    <button id="unlockBtn" type="submit" class="dash-btn dash-btn-primary dash-btn-block">
+                        <i class="fa-solid fa-unlock"></i> Verify &amp; Load Analytics
+                    </button>
+
+                    <div id="authStatus" class="status-banner" hidden aria-live="polite"></div>
+                </form>
+            </article>
+        </section>
+
+        <!-- Protected Dashboard Content -->
+        <section id="dashboardView" class="dashboard-view" hidden>
+            <!-- Sync Control Bar -->
+            <div class="sync-bar">
+                <div class="sync-status-wrap">
+                    <span id="syncIndicator" class="sync-dot"></span>
+                    <div>
+                        <strong id="syncStateText">Connected to Google Sheets</strong>
+                        <span id="lastSyncedText" class="sync-sub">Waiting for first sync...</span>
+                    </div>
+                </div>
+
+                <div class="sync-controls">
+                    <label class="auto-refresh-wrap" for="autoRefreshSelect">
+                        <span>Auto-refresh</span>
+                        <select id="autoRefreshSelect">
+                            <option value="0">Off</option>
+                            <option value="15000">15s</option>
+                            <option value="30000" selected>30s</option>
+                            <option value="60000">60s</option>
+                        </select>
+                    </label>
+                    <span id="countdownBadge" class="countdown-badge">30s</span>
+                    <button id="manualRefreshBtn" type="button" class="dash-btn dash-btn-primary">
+                        <i class="fa-solid fa-rotate"></i> Refresh Now
+                    </button>
+                </div>
+            </div>
+
+            <div id="dashboardBanner" class="status-banner" hidden aria-live="polite"></div>
+
+            <!-- KPI Cards -->
+            <section class="kpi-grid" aria-label="Key Metrics">
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Total Visitors (Sessions)</span>
+                        <i class="fa-solid fa-users kpi-icon"></i>
+                    </div>
+                    <div id="kpiTotalVisitors" class="kpi-value">0</div>
+                    <div id="kpiPageViewsSub" class="kpi-sub">0 page views recorded</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Unique Visitors</span>
+                        <i class="fa-solid fa-fingerprint kpi-icon"></i>
+                    </div>
+                    <div id="kpiUniqueVisitors" class="kpi-value">0</div>
+                    <div class="kpi-sub">Anonymous IDs</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Returning Visitors</span>
+                        <i class="fa-solid fa-repeat kpi-icon"></i>
+                    </div>
+                    <div id="kpiReturningVisitors" class="kpi-value">0</div>
+                    <div id="kpiReturningSub" class="kpi-sub">0% of unique visitors</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Today's Visitors</span>
+                        <i class="fa-solid fa-calendar-day kpi-icon"></i>
+                    </div>
+                    <div id="kpiTodaysVisitors" class="kpi-value">0</div>
+                    <div id="kpiTodayDateSub" class="kpi-sub">Today</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Mobile Visitors</span>
+                        <i class="fa-solid fa-mobile-screen-button kpi-icon"></i>
+                    </div>
+                    <div id="kpiMobileVisitors" class="kpi-value">0</div>
+                    <div id="kpiMobileSub" class="kpi-sub">0% share</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Desktop Visitors</span>
+                        <i class="fa-solid fa-desktop kpi-icon"></i>
+                    </div>
+                    <div id="kpiDesktopVisitors" class="kpi-value">0</div>
+                    <div id="kpiDesktopSub" class="kpi-sub">0% share</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Avg. Session Duration</span>
+                        <i class="fa-solid fa-stopwatch kpi-icon"></i>
+                    </div>
+                    <div id="kpiAvgDuration" class="kpi-value">0s</div>
+                    <div class="kpi-sub">Active engagement time</div>
+                </article>
+
+                <article class="kpi-card">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Resume &amp; File Downloads</span>
+                        <i class="fa-solid fa-file-arrow-down kpi-icon"></i>
+                    </div>
+                    <div id="kpiDownloads" class="kpi-value">0</div>
+                    <div class="kpi-sub">Tracked PDF downloads</div>
+                </article>
+            </section>
+
+            <!-- Charts & Rankings Row -->
+            <section class="analytics-grid">
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h3><i class="fa-solid fa-diagram-project"></i> Most Viewed Projects</h3>
+                        <span class="panel-badge">Views &amp; Clicks</span>
+                    </div>
+                    <div id="topProjectsList" class="rank-list"></div>
+                </article>
+
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h3><i class="fa-solid fa-award"></i> Most Viewed Certificates</h3>
+                        <span class="panel-badge">Credentials</span>
+                    </div>
+                    <div id="topCertificatesList" class="rank-list"></div>
+                </article>
+
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h3><i class="fa-solid fa-layer-group"></i> Most Viewed Sections</h3>
+                        <span class="panel-badge">IntersectionObserver</span>
+                    </div>
+                    <div id="topSectionsList" class="rank-list"></div>
+                </article>
+            </section>
+
+            <!-- Daily Chart & Activity Timeline -->
+            <section class="timeline-grid">
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h3><i class="fa-solid fa-chart-column"></i> Daily Sessions Overview</h3>
+                        <span class="panel-badge">Daily Analytics Sheet</span>
+                    </div>
+                    <div id="dailyChartWrap" class="daily-chart"></div>
+                </article>
+
+                <article class="panel-card">
+                    <div class="panel-head">
+                        <h3><i class="fa-solid fa-clock-rotate-left"></i> Visitor Activity Timeline</h3>
+                        <span class="panel-badge">Latest Events</span>
+                    </div>
+                    <ul id="activityTimelineList" class="activity-timeline"></ul>
+                </article>
+            </section>
+
+            <!-- Visitor Details Table & Filters -->
+            <section class="panel-card table-panel">
+                <div class="panel-head table-head">
+                    <div>
+                        <h3><i class="fa-solid fa-table-list"></i> Visitor Activity Details</h3>
+                        <p class="table-sub">Anonymous session-level breakdown synchronized from Google Sheets.</p>
+                    </div>
+                    <button id="exportCsvBtn" type="button" class="dash-btn dash-btn-secondary">
+                        <i class="fa-solid fa-file-csv"></i> Export CSV
+                    </button>
+                </div>
+
+                <div class="filter-bar">
+                    <div class="filter-field">
+                        <label for="filterDate">Visit Date</label>
+                        <input id="filterDate" type="date" />
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="filterDevice">Device</label>
+                        <select id="filterDevice">
+                            <option value="">All Devices</option>
+                            <option value="Desktop">Desktop</option>
+                            <option value="Mobile">Mobile</option>
+                            <option value="Tablet">Tablet</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field filter-field-grow">
+                        <label for="filterVisitorId">Visitor ID / Location / Browser</label>
+                        <input id="filterVisitorId" type="search" placeholder="Search vis_..., city, or Chrome..." />
+                    </div>
+
+                    <div class="filter-actions">
+                        <button id="clearFiltersBtn" type="button" class="dash-btn dash-btn-secondary">
+                            <i class="fa-solid fa-filter-circle-xmark"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <div id="tableCountSummary" class="table-count-summary">Showing 0 sessions</div>
+
+                <div class="table-scroll">
+                    <table class="visitor-table">
+                        <thead>
+                            <tr>
+                                <th>Anonymous Visitor ID</th>
+                                <th>Visit Date</th>
+                                <th>Device</th>
+                                <th>Browser</th>
+                                <th>Location (Approx.)</th>
+                                <th>Sections Viewed</th>
+                                <th>Projects Clicked</th>
+                                <th>Certificates Viewed</th>
+                                <th>Scroll Depth</th>
+                                <th>Session Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody id="visitorTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="assets/js/tracker-config.js"></script>
+    <script src="assets/js/analytics-dashboard.js"></script>
+</body>
+
+</html>
